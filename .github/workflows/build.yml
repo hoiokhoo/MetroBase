@@ -2,12 +2,14 @@ name: Build
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'data/**', 'scripts/**', 'android/**', 'app/brand/**']
+    paths: ['src/**', 'data/**', 'scripts/**', 'android/**', 'app/brand/**', '.github/workflows/build.yml']
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
