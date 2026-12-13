@@ -1,7 +1,7 @@
 'use strict';
 /* ================= متروبَس — main: تنظیمات، تب‌ها، جست‌وجو، مسیریابی و نتایج ================= */
 
-const APP_VERSION = '5.0';
+const APP_VERSION = '5.1';
 
 function loadJSON(key, fallback) {
   try {
