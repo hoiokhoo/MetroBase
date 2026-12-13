@@ -1,0 +1,138 @@
+name: Build
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'data/**', 'scripts/**', 'android/**', 'app/brand/**']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build single-file HTML
+        run: |
+          python3 scripts/build_router.py
+          ls -la public/tehran-router.html
+
+      - name: Upload HTML artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tehran-router-html
+          path: public/tehran-router.html
+          retention-days: 30
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK components
+        run: |
+          sdkmanager --install "build-tools;34.0.0" "platforms;android-34" > /dev/null 2>&1 || true
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls $ANDROID_HOME/build-tools/ 2>/dev/null || echo "no build-tools yet"
+
+      - name: Install Python deps for icons
+        run: pip install cairosvg
+
+      - name: Build APK
+        env:
+          ANDROID_SDK_ROOT: $ANDROID_HOME
+        run: |
+          # adapt build_apk.sh for CI paths
+          SDK=$ANDROID_HOME
+          BT=$SDK/build-tools/34.0.0
+          PLATFORM=$SDK/platforms/android-34/android.jar
+          SRC=$GITHUB_WORKSPACE/android/app/src/main
+          WORK=/tmp/apkbuild
+          OUT=$GITHUB_WORKSPACE/public/MetroBase.apk
+
+          rm -rf $WORK && mkdir -p $WORK/gen $WORK/obj $WORK/apk $WORK/dex $WORK/assets
+          cd $WORK
+
+          # icons from brand SVG
+          python3 - << 'PYEOF'
+          import cairosvg, os
+          sizes = {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}
+          svg = open(os.environ['GITHUB_WORKSPACE'] + '/app/brand/icon.svg','rb').read()
+          for d,s in sizes.items():
+              p = f'/tmp/apkbuild/gen/res/mipmap-{d}'
+              os.makedirs(p, exist_ok=True)
+              cairosvg.svg2png(bytestring=svg, write_to=f'{p}/ic_launcher.png',
+                              output_width=s, output_height=s)
+              print('icon', d, s)
+          PYEOF
+
+          # compile resources
+          $BT/aapt2 compile --dir $SRC/res -o $WORK/gen/res.zip
+          $BT/aapt2 link -o $WORK/gen/out.apk \
+            -I $PLATFORM \
+            --manifest $SRC/AndroidManifest.xml \
+            --java $WORK/gen/java \
+            --auto-add-overlay \
+            $WORK/gen/res.zip
+
+          # need androidx.webkit for WebViewAssetLoader
+          MAVEN_URL="https://maven.google.com/androidx/webkit/webkit/1.11.0/webkit-1.11.0.aar"
+          curl -sL "$MAVEN_URL" -o $WORK/webkit.aar
+          cd $WORK && unzip -qo webkit.aar -d webkit_ext
+          # extract classes.jar from aar
+          cp webkit_ext/classes.jar $WORK/webkit_classes.jar
+
+          # compile java with androidx on classpath
+          javac --release 17 -nowarn -encoding UTF-8 \
+            -classpath $PLATFORM:$WORK/webkit_classes.jar \
+            -d $WORK/obj \
+            $SRC/java/ir/metrobase/router/MainActivity.java
+
+          # dex (include webkit classes)
+          $BT/d8 --release --lib $PLATFORM \
+            --output $WORK/dex \
+            $WORK/obj/ir/metrobase/router/*.class \
+            $WORK/webkit_classes.jar
+
+          # assemble APK
+          cd $WORK/apk
+          unzip -qo $WORK/gen/out.apk
+          mkdir -p assets
+          cp $GITHUB_WORKSPACE/public/tehran-router.html assets/index.html
+          cp -f $WORK/dex/classes.dex .
+          rm -rf META-INF
+          zip -qr $WORK/unsigned.apk .
+
+          # zipalign + sign (debug keystore)
+          $BT/zipalign -f 4 $WORK/unsigned.apk $WORK/aligned.apk
+          KS=$WORK/debug.keystore
+          keytool -genkeypair -keystore $KS -storepass android -keypass android \
+            -alias metrobase -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=MetroBase,O=Tehran,C=IR" >/dev/null 2>&1
+          $BT/apksigner sign --ks $KS --ks-pass pass:android --key-pass pass:android \
+            --ks-key-alias metrobase --out $OUT $WORK/aligned.apk
+
+          $BT/apksigner verify --print-certs $OUT | head -4
+          echo "--- built: $OUT ($(stat -c%s $OUT) bytes)"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MetroBase-apk
+          path: public/MetroBase.apk
+          retention-days: 30
+
+      - name: Commit built files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/tehran-router.html public/MetroBase.apk 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "build: update tehran-router.html + APK [skip ci]"
+          git push

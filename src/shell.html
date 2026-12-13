@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="متروبَس — مسیریاب آفلاین مترو، اتوبوس و تندروی تهران: مسیر، کرایه و زمان‌بندی بدون اینترنت.">
+<meta name="format-detection" content="telephone=no">
+<meta name="application-name" content="متروبَس">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="متروبَس">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,{{FAVICON}}">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,{{ICON180}}">
+<title>متروبَس — مسیریاب حمل‌ونقل عمومی تهران</title>
+{{FONTS}}
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#view-plan">رفتن به محتوای اصلی</a>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      {{BRAND_ICON}}
+      <div class="brand-text">
+        {{BRAND_WORDMARK}}
+        <p>مسیریاب حمل‌ونقل عمومی تهران</p>
+      </div>
+    </div>
+    <nav id="tabs" role="tablist" aria-label="بخش‌های برنامه">
+      <button type="button" class="tab" id="tab-plan" data-view="plan" role="tab" aria-selected="true" aria-controls="view-plan">مسیریابی</button>
+      <button type="button" class="tab" id="tab-map" data-view="map" role="tab" aria-selected="false" aria-controls="view-map" tabindex="-1">نقشه</button>
+      <button type="button" class="tab" id="tab-lines" data-view="lines" role="tab" aria-selected="false" aria-controls="view-lines" tabindex="-1">خطوط</button>
+      <button type="button" class="tab" id="tab-news" data-view="news" role="tab" aria-selected="false" aria-controls="view-news" tabindex="-1">اخبار</button>
+      <button type="button" class="tab" id="tab-favorites" data-view="favorites" role="tab" aria-selected="false" aria-controls="view-favorites" tabindex="-1">علاقه‌مندی‌ها</button>
+      <button type="button" class="tab" id="tab-settings" data-view="settings" role="tab" aria-selected="false" aria-controls="view-settings" tabindex="-1">تنظیمات</button>
+    </nav>
+  </header>
+
+  <main id="views">
+    <!-- ============ مسیریابی ============ -->
+    <section id="view-plan" class="view active" role="tabpanel" aria-labelledby="tab-plan" tabindex="0">
+      <div class="card form-card">
+        <div class="od-row">
+          <div class="od-fields">
+            <div class="field origin">
+              <span class="dot dot-o" aria-hidden="true"></span>
+              <button type="button" class="field-main" id="field-origin">
+                <small>مبدأ</small>
+                <strong id="origin-label" class="empty">انتخاب مبدأ…</strong>
+              </button>
+              <button type="button" class="icon-btn" id="btn-gps" aria-label="استفاده از موقعیت فعلی من به‌عنوان مبدأ" title="موقعیت من"><span data-ic="locate"></span></button>
+            </div>
+            <div class="field dest">
+              <span class="dot dot-d" aria-hidden="true"></span>
+              <button type="button" class="field-main" id="field-dest">
+                <small>مقصد</small>
+                <strong id="dest-label" class="empty">انتخاب مقصد…</strong>
+              </button>
+              <button type="button" class="icon-btn clear-btn hidden" id="btn-clear-dest" aria-label="پاک کردن مقصد" title="پاک کردن"><span data-ic="close"></span></button>
+            </div>
+          </div>
+          <button type="button" class="swap" id="btn-swap" aria-label="جابه‌جایی مبدأ و مقصد" title="جابه‌جایی مبدأ و مقصد"><span data-ic="swap"></span></button>
+        </div>
+
+        <div class="time-row">
+          <div class="seg seg-mini" id="set-timemode" role="group" aria-label="زمان حرکت یا زمان رسیدن">
+            <button type="button" data-v="dep" aria-pressed="true"><span data-ic="clock"></span>ساعت حرکت</button>
+            <button type="button" data-v="arr" aria-pressed="false"><span data-ic="hourglass"></span>ساعت رسیدن</button>
+          </div>
+          <span id="daytype-badge" class="badge b-day"></span>
+        </div>
+        <div class="time-inputs">
+          <label><span id="time-label">زمان حرکت</span>
+            <input type="time" id="inp-time">
+          </label>
+          <label><span>تاریخ</span>
+            <input type="date" id="inp-date">
+          </label>
+          <button type="button" class="chip" id="btn-now">الان</button>
+        </div>
+
+        <button type="button" id="btn-plan" class="cta"><span data-ic="search"></span>یافتن مسیر</button>
+        <button type="button" id="btn-query" class="chip q-open"><span data-ic="bus"></span>استعلام زمان رسیدن اتوبوس به ایستگاه</button>
+        <div id="query-panel" class="query-panel hidden" role="region" aria-label="استعلام زمان رسیدن اتوبوس"></div>
+      </div>
+
+      <section id="saved-card" class="card saved-card hidden" aria-labelledby="saved-title">
+        <h2 id="saved-title"><span data-ic="bookmark"></span>مسیرهای ذخیره‌شده</h2>
+        <div id="saved-list"></div>
+      </section>
+
+      <p id="plan-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div id="results" class="results" tabindex="-1"></div>
+    </section>
+
+    <!-- ============ نقشه ============ -->
+    <section id="view-map" class="view" role="tabpanel" aria-labelledby="tab-map">
+      <div id="map-wrap">
+        <svg id="map" preserveAspectRatio="xMidYMid meet" tabindex="0" role="application"
+          aria-label="نقشهٔ شبکهٔ مترو و اتوبوس تهران. با کلیدهای جهت نما جابه‌جا می‌شود؛ با + و − بزرگ‌نمایی؛ برای بستن، Esc را بزنید."></svg>
+        <div class="map-topbar">
+          <div class="pick-mode" id="pick-mode" role="group" aria-label="انتخاب روی نقشه">
+            <button type="button" class="chip" data-pick="origin" aria-pressed="true" aria-label="انتخاب مبدأ روی نقشه"><span data-ic="target"></span>مبدأ</button>
+            <button type="button" class="chip" data-pick="dest" aria-pressed="false" aria-label="انتخاب مقصد روی نقشه"><span data-ic="flag"></span>مقصد</button>
+            <button type="button" class="chip" data-pick="query" aria-pressed="false"><span data-ic="bus"></span>استعلام ایستگاه</button>
+          </div>
+        </div>
+        <div class="map-controls">
+          <button type="button" id="map-zin" aria-label="بزرگ‌نمایی" title="بزرگ‌نمایی"><span data-ic="plus"></span></button>
+          <button type="button" id="map-zout" aria-label="کوچک‌نمایی" title="کوچک‌نمایی"><span data-ic="minus"></span></button>
+          <button type="button" id="map-reset" aria-label="نمایش کل شبکه" title="نمایش کل شبکه"><span data-ic="fit"></span></button>
+          <button type="button" id="map-gps" aria-label="موقعیت من روی نقشه" title="موقعیت من"><span data-ic="locate"></span></button>
+          <button type="button" id="btn-layers" aria-label="لایه‌های نقشه" title="لایه‌ها" aria-expanded="false" aria-controls="layer-panel"><span data-ic="layers"></span></button>
+        </div>
+        <div id="layer-panel" class="layer-panel hidden" role="group" aria-label="لایه‌های نقشه"></div>
+        <div id="map-popup" class="map-popup hidden" role="dialog" aria-label="اطلاعات ایستگاه"></div>
+        <div id="map-hint" class="map-hint" role="status">روی نقشه ضربه بزنید</div>
+        <div id="map-attribution" class="map-attribution">© OpenStreetMap contributors © CARTO</div>
+      </div>
+    </section>
+
+    <!-- ============ خطوط ============ -->
+    <section id="view-lines" class="view" role="tabpanel" aria-labelledby="tab-lines">
+      <div class="card">
+        <h2><span data-ic="route"></span>چارت شبکهٔ خطوط</h2>
+        <div class="lines-controls">
+          <div class="seg" id="lines-mode" role="group" aria-label="نوع چارت">
+            <button type="button" data-v="metro" aria-pressed="true">مترو</button>
+            <button type="button" data-v="bus" aria-pressed="false">اتوبوس</button>
+            <button type="button" data-v="combined" aria-pressed="false">ترکیبی</button>
+          </div>
+        </div>
+        <div id="bus-line-picker" class="hidden">
+          <label class="small muted" for="bus-line-filter">جست‌وجوی خط اتوبوس (شماره، نام یا مقصد):</label>
+          <input type="search" id="bus-line-filter" placeholder="مثلاً ۲۱۰ یا تجریش" autocomplete="off">
+          <div id="bus-line-chips" class="chips-wrap" role="group" aria-label="انتخاب خط اتوبوس"></div>
+          <p id="bus-line-none" class="small muted hidden">خطی با این عبارت پیدا نشد.</p>
+        </div>
+        <div id="lines-canvas-wrap">
+          <svg id="lines-svg" preserveAspectRatio="xMidYMid meet" role="group" aria-label="چارت خطوط؛ روی هر ایستگاه بزنید تا مشخصاتش باز شود"></svg>
+        </div>
+        <div id="lines-legend" class="lines-legend"></div>
+        <p class="muted small" id="lines-info"></p>
+      </div>
+    </section>
+
+    <!-- ============ اخبار و نرخ‌ها ============ -->
+    <section id="view-news" class="view" role="tabpanel" aria-labelledby="tab-news">
+      <div class="card">
+        <h2><span data-ic="info"></span>اخبار حمل‌ونقل عمومی تهران</h2>
+        <div class="news-controls">
+          <button type="button" class="chip" id="news-refresh"><span data-ic="refresh"></span>بررسی به‌روزرسانی</button>
+        </div>
+        <p class="muted small" id="news-status" role="status" aria-live="polite"></p>
+        <div id="news-list" class="news-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ علاقه‌مندی‌ها ============ -->
+    <section id="view-favorites" class="view" role="tabpanel" aria-labelledby="tab-favorites">
+      <div class="card">
+        <h2><span data-ic="star"></span>ایستگاه‌های علاقه‌مندی</h2>
+        <p class="muted small">هر ایستگاه را از پاپ‌آپ نقشه یا چارت خطوط با دکمهٔ «علاقه‌مندی» اضافه کنید. زمان رسیدن زنده به اینترنت نیاز دارد؛ بدون اینترنت، جدول زمان‌بندیِ داخل برنامه نمایش داده می‌شود.</p>
+        <label class="fav-autoswitch"><input type="checkbox" id="fav-auto" checked>
+          به‌روزرسانی خودکار زمان زنده (هر ۲ دقیقه)</label>
+        <div id="fav-list" class="fav-list"></div>
+      </div>
+      <div id="fav-empty" class="fav-empty hidden">
+        <div>هنوز ایستگاهی اضافه نکرده‌اید.</div>
+        <div class="muted small">از تب نقشه یا خطوط، ایستگاه را باز کنید و «علاقه‌مندی» را بزنید؛ اینجا زمان رسیدن زنده‌اش را دنبال می‌کنید.</div>
+      </div>
+    </section>
+
+    <!-- ============ تنظیمات ============ -->
+    <section id="view-settings" class="view" role="tabpanel" aria-labelledby="tab-settings">
+      <div class="card">
+        <h2>ترجیحات مسیریابی</h2>
+        <div class="setting">
+          <div class="setting-label" id="lbl-strategy">نوع مسیریابی</div>
+          <div class="seg" id="set-strategy" role="group" aria-labelledby="lbl-strategy">
+            <button type="button" data-v="fastest" aria-pressed="false">سریع‌ترین</button>
+            <button type="button" data-v="balanced" aria-pressed="true">بهینه</button>
+            <button type="button" data-v="shortest" aria-pressed="false">کمترین پیاده‌روی</button>
+          </div>
+          <p class="muted small strategy-hint" id="strategy-hint"></p>
+        </div>
+        <div class="setting">
+          <div class="setting-label" id="lbl-modes">وسایل نقلیه مجاز در مسیر</div>
+          <div class="seg seg-modes" id="set-modes" role="group" aria-labelledby="lbl-modes">
+            <button type="button" data-v="metro" aria-pressed="true"><span data-ic="metro"></span>مترو</button>
+            <button type="button" data-v="bus" aria-pressed="true"><span data-ic="bus"></span>اتوبوس</button>
+            <button type="button" data-v="brt" aria-pressed="true"><span data-ic="brt"></span>تندرو</button>
+          </div>
+          <p class="muted small">حداقل یک وسیله باید روشن باشد. تغییرها از مسیریابی بعدی اعمال می‌شود.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>تنظیمات پیشرفته</h2>
+        <div class="setting">
+          <div class="setting-label" id="lbl-radius">بیشینهٔ فاصلهٔ پیاده‌روی تا ایستگاه (ابتدا و انتهای مسیر)</div>
+          <div class="seg" id="set-radius" role="group" aria-labelledby="lbl-radius">
+            <button type="button" data-v="400" aria-pressed="false">۴۰۰ متر</button>
+            <button type="button" data-v="800" aria-pressed="true">۸۰۰ متر</button>
+            <button type="button" data-v="1200" aria-pressed="false">۱۲۰۰ متر</button>
+          </div>
+        </div>
+        <div class="setting">
+          <div class="setting-label" id="lbl-walk">سرعت پیاده‌روی</div>
+          <div class="seg" id="set-walk" role="group" aria-labelledby="lbl-walk">
+            <button type="button" data-v="1.0" aria-pressed="false">آرام</button>
+            <button type="button" data-v="1.2" aria-pressed="true">معمولی</button>
+            <button type="button" data-v="1.5" aria-pressed="false">تند</button>
+          </div>
+        </div>
+        <div class="setting">
+          <div class="setting-label" id="lbl-penalty">زمان هر تعویض (پیاده شدن و سوار شدن)</div>
+          <div class="seg" id="set-penalty" role="group" aria-labelledby="lbl-penalty">
+            <button type="button" data-v="2" aria-pressed="false">۲ دقیقه</button>
+            <button type="button" data-v="4" aria-pressed="true">۴ دقیقه</button>
+            <button type="button" data-v="7" aria-pressed="false">۷ دقیقه</button>
+          </div>
+        </div>
+        <div class="setting">
+          <div class="setting-label" id="lbl-busspeed">سرعت تخمینی اتوبوس در ترافیک</div>
+          <div class="seg" id="set-busspeed" role="group" aria-labelledby="lbl-busspeed">
+            <button type="button" data-v="16" aria-pressed="false">آهسته</button>
+            <button type="button" data-v="22" aria-pressed="true">معمولی</button>
+            <button type="button" data-v="28" aria-pressed="false">روان</button>
+          </div>
+        </div>
+        <p class="muted small">این تنظیمات مدل زمان را تغییر می‌دهند: عدد بزرگ‌تر شعاع یعنی ایستگاه‌های بیشتری بررسی می‌شوند و ممکن است مسیرهای بهتری پیدا شود، اما پیاده‌روی طولانی‌تر قابل قبول می‌شود.</p>
+      </div>
+
+      <div class="card" id="card-ride-tokens">
+        <h2><span data-ic="car"></span>قیمت زندهٔ تپسی (اختیاری، آزمایش‌نشده)</h2>
+        <p class="muted small">قیمت لحظه‌ای تاکسی اینترنتی فقط با حساب مسافر قابل استعلام است و متروبَس از شما نمی‌خواهد داخل برنامه به حسابی وارد شوید. اگر خودتان توکن خود را از وب‌اپ رسمی تپسی (app.tapsi.cab) بردارید و اینجا ذخیره کنید، دکمهٔ «قیمت زندهٔ تپسی» روی کارت‌های کرایه نمایش داده می‌شود. این قابلیت در این نسخه با حساب واقعی آزمایش نشده و ممکن است سرویس تپسی آن را نپذیرد. توکن فقط روی همین دستگاه نگه داشته می‌شود و فقط به نشانی api.tapsi.cab فرستاده می‌شود. قیمت اسنپ را در اپلیکیشن یا وب‌اپ رسمی اسنپ ببینید.</p>
+        <label class="setting-label" for="tok-tapsi">توکن تپسی</label>
+        <div class="row gap">
+          <input type="password" id="tok-tapsi" placeholder="توکن — از app.tapsi.cab" autocomplete="off">
+          <button type="button" class="chip" id="btn-tok-tapsi">ذخیره</button>
+          <button type="button" class="chip" id="btn-tok-tapsi-del" aria-label="حذف توکن ذخیره‌شده"><span data-ic="trash"></span></button>
+        </div>
+        <p class="muted small" id="tok-status" role="status"></p>
+        <p class="muted small">توکن را از کجا بیاورم؟ متروبَس روش قطعی و تأییدشده‌ای برای این کار ندارد و همین بخش را با حساب واقعی آزمایش نکرده است. معمولاً پس از ورود در وب‌اپ رسمی تپسی، مقدار توکن در حافظهٔ همان مرورگر (مثلاً در ابزار توسعه‌دهنده، بخش Cookieهای app.tapsi.cab) دیده می‌شود. اگر قیمت زنده دریافت نشد، همین بخش را بدون توکن استفاده کنید؛ برآورد تقریبی و دکمه‌های انتقال به اسنپ و تپسی بدون توکن کار می‌کنند.</p>
+      </div>
+
+      <div class="card">
+        <h2>دربارهٔ داده‌ها</h2>
+        <p class="muted small" id="data-info"></p>
+        <p class="muted small" id="data-sources"></p>
+        <p class="muted small" id="fare-sources"></p>
+        <p class="muted small">متروبَس نسخهٔ <span id="app-version"></span></p>
+        <button type="button" class="chip" id="btn-reset-settings">بازنشانی تنظیمات</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- جست‌وجوی مکان -->
+<div id="search-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="جست‌وجوی ایستگاه یا مکان">
+  <div class="modal-box">
+    <div class="search-head">
+      <input id="search-input" type="search" placeholder="نام ایستگاه یا مکان…" autocomplete="off" aria-label="نام ایستگاه یا مکان">
+      <button type="button" class="icon-btn" id="search-close" aria-label="بستن جست‌وجو"><span data-ic="close"></span></button>
+    </div>
+    <div class="search-actions">
+      <button type="button" class="chip" id="search-map"><span data-ic="map"></span>انتخاب از نقشه</button>
+    </div>
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<!-- نام‌گذاری مسیر ذخیره‌شده -->
+<div id="name-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="name-title">
+  <div class="modal-box">
+    <h3 id="name-title">ذخیرهٔ مسیر</h3>
+    <label class="sr-only" for="name-input">عنوان مسیر</label>
+    <input id="name-input" type="text" maxlength="60" placeholder="عنوان مسیر (مثلاً: خانه ← اداره)" autocomplete="off">
+    <div class="row gap">
+      <button type="button" class="chip" id="name-cancel">انصراف</button>
+      <button type="button" class="cta" id="name-save">ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="app-data">
+{{DATA}}
+</script>
+<script>
+{{APPJS}}
+</script>
+</body>
+</html>

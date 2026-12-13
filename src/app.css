@@ -1,0 +1,489 @@
+:root{
+  --bg:#0b1220; --bg2:#101a2e; --card:#141f36; --card2:#1a2745;
+  --line:#22314f; --txt:#e8eefc; --muted:#93a3c4; --muted2:#6b7a9c;
+  --accent:#37c9f0; --accent2:#7ee0a4; --warn:#f2b837; --danger:#f27b63;
+  --ink:#06222e;
+  --r:14px; --shadow:0 6px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0; padding:0; background:var(--bg); color:var(--txt);
+  font-family:Vazirmatn,Tahoma,'Segoe UI',sans-serif; font-size:15px; line-height:1.65}
+body{min-height:100dvh; overscroll-behavior-y:none}
+button{font:inherit; color:inherit}
+button,a,input,summary{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.hidden{display:none!important}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0,0,0,0); white-space:nowrap; border:0}
+.skip-link{position:fixed; top:-64px; right:12px; z-index:200; background:var(--accent); color:var(--ink);
+  padding:10px 16px; border-radius:10px; text-decoration:none; transition:top .15s}
+.skip-link:focus{top:10px}
+
+/* ---------- آیکن‌های SVG ---------- */
+.ic{width:1.15em; height:1.15em; flex:none; vertical-align:-.22em}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#app{display:flex; flex-direction:column; min-height:100dvh; max-width:100%}
+
+/* ---------- سربرگ و برند ---------- */
+#topbar{position:sticky; top:0; z-index:50; background:rgba(11,18,32,.94);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:8px 14px 0}
+.brand{display:flex; align-items:center; gap:10px; padding:2px 0 8px}
+.brand-icon{width:40px; height:40px; flex:none; border-radius:10px; display:block}
+.brand-wordmark{height:25px; width:auto; max-width:60vw; display:block}
+.brand p{margin:0; font-size:.72rem; color:var(--muted); line-height:1.35}
+#tabs{display:flex; gap:2px}
+.tab{flex:1; min-width:0; min-height:46px; background:none; border:none; border-bottom:3px solid transparent;
+  color:var(--muted); font:inherit; font-size:.92rem; padding:9px 2px; cursor:pointer; white-space:nowrap}
+.tab.active{color:var(--txt); border-bottom-color:var(--accent); font-weight:700}
+
+/* ---------- نماها و کارت‌ها ---------- */
+#views{flex:1; display:flex; flex-direction:column}
+.view{display:none; flex:1; flex-direction:column}
+.view.active{display:flex}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  padding:14px; margin:12px 14px; box-shadow:var(--shadow)}
+.card h2{margin:0 0 10px; font-size:1rem; display:flex; align-items:center; gap:8px}
+.card h2 .ic{width:19px; height:19px; color:var(--accent)}
+
+/* ---------- فرم مسیریابی ---------- */
+.od-row{display:flex; align-items:center; gap:8px}
+.od-fields{flex:1; min-width:0; display:flex; flex-direction:column; gap:8px}
+.field{display:flex; align-items:center; gap:10px; background:var(--bg2);
+  border:1px solid var(--line); border-radius:12px; padding:4px 12px 4px 4px; min-height:60px}
+.field:hover{border-color:var(--accent)}
+.field-main{flex:1; min-width:0; min-height:50px; display:flex; flex-direction:column; justify-content:center;
+  background:none; border:none; padding:0; text-align:start; cursor:pointer; color:inherit; font:inherit}
+.field-main small{display:block; color:var(--muted); font-size:.7rem; line-height:1.3}
+.field-main strong{display:block; font-size:.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  color:var(--txt); font-weight:600; line-height:1.45}
+.field-main strong.empty{color:var(--muted2); font-weight:400}
+.dot{width:12px; height:12px; border-radius:50%; flex:none}
+.dot-o{background:var(--accent2); box-shadow:0 0 0 3px rgba(126,224,164,.2)}
+.dot-d{background:var(--danger); box-shadow:0 0 0 3px rgba(242,123,99,.2)}
+.swap{flex:none; width:44px; height:44px; border-radius:50%; background:var(--card2); border:1px solid var(--line);
+  cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-shadow:var(--shadow); padding:0}
+.swap .ic{width:20px; height:20px}
+.icon-btn{min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center;
+  background:var(--card2); border:1px solid var(--line); color:var(--txt); border-radius:10px; cursor:pointer; padding:0}
+.icon-btn:hover{border-color:var(--accent)}
+.icon-btn .ic{width:19px; height:19px}
+
+.time-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; flex-wrap:wrap}
+.time-inputs{display:grid; grid-template-columns:1fr 1.35fr auto; gap:8px; align-items:end; margin-top:10px}
+@media(max-width:359px){.time-inputs{grid-template-columns:1fr 1.35fr}
+  .time-inputs .chip{grid-column:1 / -1; justify-self:start}}
+.time-inputs label{display:flex; flex-direction:column; gap:4px; font-size:.76rem; color:var(--muted); min-width:0}
+.time-inputs input{width:100%; background:var(--bg2); color:var(--txt); border:1px solid var(--line);
+  border-radius:10px; padding:8px 10px; font:inherit; font-size:.88rem; min-width:0; min-height:44px}
+#time-label{color:var(--accent); font-weight:700}
+
+.chip{display:inline-flex; align-items:center; gap:6px; min-height:40px; background:var(--card2);
+  border:1px solid var(--line); color:var(--txt); border-radius:999px; padding:6px 14px; font:inherit;
+  font-size:.82rem; cursor:pointer; text-decoration:none; white-space:nowrap}
+.chip .ic{width:17px; height:17px}
+.chip.active,.chip[aria-pressed="true"]{background:var(--accent); color:var(--ink); border-color:var(--accent); font-weight:700}
+.chip:disabled{opacity:.55; cursor:not-allowed}
+.cta{margin-top:14px; width:100%; min-height:50px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:linear-gradient(135deg,#2ba7d4,#37c9f0); color:var(--ink); border:none; border-radius:12px;
+  padding:12px; font:inherit; font-weight:800; font-size:1.02rem; cursor:pointer}
+.cta .ic{width:20px; height:20px}
+.cta:disabled{opacity:.5; cursor:progress}
+.cta:not(:disabled):active{transform:scale(.985)}
+.badge{display:inline-flex; align-items:center; gap:4px; font-size:.72rem; min-height:26px; padding:2px 10px;
+  border-radius:999px; background:var(--bg2); border:1px solid var(--line); color:var(--muted); white-space:nowrap}
+.badge.b-walk{color:#c9f0d8}
+.badge.b-brt{background:rgba(55,201,240,.14); color:#9adcf5; border-color:#2b8fb5; font-weight:700}
+.badge.b-day{color:var(--warn); border-color:rgba(242,184,55,.45)}
+
+/* ---------- نتیجهٔ مسیریابی ---------- */
+.results{padding:0 14px calc(20px + env(safe-area-inset-bottom))}
+.computing{display:flex; align-items:center; justify-content:center; gap:10px; color:var(--muted);
+  font-size:.92rem; padding:26px 10px}
+.res-status{display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; color:var(--muted);
+  font-size:.8rem; margin:14px 2px 8px}
+.res-status b{color:var(--txt)}
+.res-empty{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px 16px;
+  text-align:center; color:var(--muted); font-size:.9rem; line-height:1.8}
+.res-empty b{color:var(--txt)}
+.res-actions{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px}
+.opt-tabs{display:flex; gap:6px; overflow-x:auto; padding:4px 0 10px; scrollbar-width:none}
+.opt-tabs::-webkit-scrollbar{display:none}
+.opt-tabs .chip{min-height:44px}
+.opt-actions{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+.opt-actions .chip{min-height:44px}
+.arrive-note{background:rgba(126,224,164,.09); border:1px solid rgba(126,224,164,.35);
+  border-radius:12px; padding:10px 13px; margin-bottom:10px; font-size:.86rem; line-height:1.8}
+.arrive-note b{color:var(--accent2)}
+
+.opt-card{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  padding:13px 14px; margin-bottom:10px; position:relative}
+.opt-card.selected{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)}
+.opt-head{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap}
+.opt-total{font-size:1.5rem; font-weight:800; color:var(--accent2); white-space:nowrap}
+.opt-total small{font-size:.85rem; font-weight:400; color:var(--muted)}
+.opt-when{text-align:left; font-size:.92rem; line-height:1.6}
+.opt-when .sub{font-size:.74rem; color:var(--muted)}
+.opt-badges{display:flex; gap:5px; flex-wrap:wrap; margin-top:8px}
+.opt-seg{display:flex; gap:3px; margin-top:10px; height:6px; border-radius:3px; overflow:hidden}
+.opt-seg i{display:block; height:100%}
+.opt-arrive{font-size:.78rem; color:var(--muted); margin-top:6px}
+.fare-line{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px; font-size:.84rem}
+.fare-line b{color:var(--txt)}
+.fare-line small{color:var(--muted2); font-size:.7rem; flex-basis:100%}
+.peak-warn{display:flex; gap:8px; align-items:flex-start; background:rgba(242,184,55,.08);
+  border:1px solid rgba(242,184,55,.4); color:#f5d68b; border-radius:10px; padding:8px 11px;
+  font-size:.78rem; margin-top:9px}
+.peak-warn .ic{margin-top:.2em; color:var(--warn)}
+
+/* ---------- جدول زمانی مسیر ---------- */
+.timeline{margin-top:6px}
+.leg{display:flex; gap:12px}
+.leg-rail{display:flex; flex-direction:column; align-items:center; width:26px; flex:none}
+.leg-node{width:13px; height:13px; border-radius:50%; border:3px solid var(--muted2); background:var(--card); flex:none; margin-top:15px}
+.leg-line{flex:1; width:3.5px; border-radius:2px; min-height:26px; margin:4px 0}
+.leg-walk .leg-line{background:repeating-linear-gradient(var(--muted2) 0 5px,transparent 5px 10px)}
+.leg:last-child .leg-line{display:none}
+.leg-body{flex:1; min-width:0; padding-bottom:18px}
+.leg-title{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.leg-title .t{font-weight:700; font-size:.95rem}
+.leg-title .toward{color:var(--muted); font-size:.82rem; font-weight:400}
+.leg-time{color:var(--muted); font-size:.76rem; margin-top:3px; line-height:1.8}
+.leg-time b{color:var(--txt); font-weight:600}
+.leg-mode{width:28px; height:28px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center;
+  flex:none; background:var(--bg2); color:var(--muted)}
+.leg-mode .ic{width:17px; height:17px}
+.linebadge{display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px;
+  padding:0 6px; border-radius:7px; color:#fff; font-weight:800; font-size:.8rem}
+.leg-stations{margin:7px 0 0; font-size:.8rem}
+.leg-stations summary{color:var(--accent); cursor:pointer; min-height:34px; display:flex; align-items:center}
+.leg-stations ol{list-style:none; margin:2px 0 0; padding:0}
+.leg-stations button{display:flex; align-items:center; gap:8px; width:100%; background:none; border:none;
+  color:var(--muted); text-align:start; padding:5px 2px; min-height:36px; cursor:pointer; font:inherit}
+.leg-stations button:hover{color:var(--txt)}
+.leg-stations .num{color:var(--muted2); min-width:2.1em; font-size:.72rem}
+.svc-info{display:flex; align-items:center; gap:6px; color:var(--muted2); font-size:.72rem; margin-top:4px}
+
+/* ---------- زمان‌های رسیدن ---------- */
+.eta-btn{margin-top:8px; font-size:.76rem; padding:4px 12px}
+.eta-box{margin-top:7px; display:flex; flex-direction:column; gap:5px}
+.eta-row{display:flex; align-items:center; gap:8px; background:var(--bg2);
+  border:1px solid var(--line); border-radius:10px; padding:6px 10px; font-size:.82rem; min-height:38px}
+.eta-dir{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--muted)}
+.eta-min{color:var(--accent2); white-space:nowrap}
+.eta-loading{color:var(--muted); font-size:.8rem; padding:4px 2px}
+.eta-foot{display:flex; align-items:center; gap:6px; margin-top:2px; color:var(--muted2); font-size:.7rem}
+.eta-src{display:flex; align-items:center; gap:6px; font-size:.72rem; color:var(--muted)}
+.eta-src .dot-live{width:7px; height:7px; border-radius:50%; background:var(--accent2); flex:none}
+
+/* ---------- کارت‌های کرایه و تاکسی ---------- */
+.taxi-card{background:var(--card); border:1px dashed var(--line); border-radius:var(--r);
+  padding:12px 14px; margin:4px 0 10px}
+.taxi-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.taxi-head .ic{width:19px; height:19px; color:var(--warn)}
+.taxi-head .t{font-weight:700}
+.taxi-meta{color:var(--muted); font-size:.8rem; margin-top:4px; line-height:1.8}
+.fare-live-row{margin-top:6px}
+.fl-est{font-size:.86rem}
+.fl-label{color:var(--muted)}
+.fl-est b{color:var(--txt)}
+.fl-live{margin-top:6px; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.fl-val{font-size:.85rem; color:var(--accent2)}
+.fl-links{display:flex; gap:7px; flex-wrap:wrap; margin-top:8px}
+.fl-links a{text-decoration:none}
+.fl-note{font-size:.7rem; color:var(--muted2); margin:6px 0 0; line-height:1.7}
+.fm-compare{display:flex; flex-direction:column; gap:4px; margin:6px 0; background:var(--bg2);
+  border-radius:10px; padding:8px 10px}
+.fm-row{display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--muted)}
+.fm-row .ic{color:var(--muted2)}
+.fm-row b{color:var(--txt)}
+
+/* ---------- مسیرهای ذخیره‌شده ---------- */
+.saved-card{padding-bottom:10px}
+.saved-item{display:flex; align-items:center; gap:8px; background:var(--bg2);
+  border:1px solid var(--line); border-radius:12px; padding:6px 11px 6px 6px; margin-bottom:8px}
+.saved-item .si-tx{flex:1; min-width:0}
+.saved-item b{display:block; font-size:.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.saved-item span{font-size:.72rem; color:var(--muted); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.saved-item .si-btns{display:flex; gap:4px; flex:none}
+.saved-item .si-btns .chip{font-size:.74rem; min-height:44px; padding:4px 12px}
+.saved-item .si-del{color:var(--danger); border-color:transparent; background:none; padding:4px 8px}
+
+/* ---------- نقشه ---------- */
+#map-wrap{--ctl-bottom:18px; position:relative; flex:1; min-height:62vh; background:#0d1626; overflow:hidden;
+  touch-action:none}
+#map-wrap.has-bar{--ctl-bottom:158px}
+#map{width:100%; height:100%; display:block; cursor:grab}
+#map:active{cursor:grabbing}
+#map *{pointer-events:none}          /* ضربه‌ها همیشه به خود نقشه می‌رسند؛ تشخیص ایستگاه با فاصله انجام می‌شود */
+#map:focus-visible{outline:2px solid var(--accent); outline-offset:-3px}
+.map-topbar{position:absolute; top:10px; right:10px; left:10px; display:flex; justify-content:flex-end; pointer-events:none; z-index:31}
+.pick-mode{display:flex; gap:4px; background:rgba(16,26,46,.92); padding:4px; border-radius:999px;
+  border:1px solid var(--line); pointer-events:auto; backdrop-filter:blur(8px); max-width:100%}
+.pick-mode .chip{min-height:44px; background:none; border-color:transparent; padding:4px 12px}
+.pick-mode .chip[aria-pressed="true"]{border-color:var(--accent)}
+.map-controls{position:absolute; bottom:var(--ctl-bottom); left:12px; display:flex; flex-direction:column; gap:7px; z-index:30;
+  transition:bottom .15s}
+.map-controls button{width:46px; height:46px; border-radius:12px; background:rgba(16,26,46,.94);
+  border:1px solid var(--line); color:var(--txt); cursor:pointer; box-shadow:var(--shadow);
+  display:inline-flex; align-items:center; justify-content:center; padding:0}
+.map-controls .ic{width:21px; height:21px}
+.map-controls button[aria-expanded="true"]{background:var(--accent); color:var(--ink); border-color:var(--accent)}
+.map-popup{position:absolute; z-index:20; bottom:14px; right:12px; left:12px; max-width:420px; margin-inline:auto;
+  background:rgba(20,31,54,.98); border:1px solid var(--line); border-radius:var(--r);
+  padding:14px 14px 12px; box-shadow:var(--shadow); max-height:46vh; overflow:auto; overscroll-behavior:contain}
+#map-wrap.has-popup .map-popup{left:72px}          /* زیر ستون دکمه‌های سمت چپ نرود */
+@media(min-width:560px){#map-wrap.has-popup .map-popup{left:12px}}
+#map-wrap.has-bar .map-popup{bottom:calc(var(--ctl-bottom) + 4px)}
+.map-popup h3{margin:0 0 2px; padding-inline-start:4px; padding-inline-end:34px; font-size:1rem; display:flex; align-items:center; gap:8px}
+.map-popup h3 .ic{width:20px; height:20px; color:var(--accent); flex:none}
+.map-popup .sub{color:var(--muted); font-size:.76rem; margin-bottom:6px; line-height:1.9}
+.map-popup .sub.addr{display:flex; gap:6px; align-items:flex-start}
+.map-popup .sub.addr .ic{width:15px; height:15px; flex:none; margin-top:3px; color:var(--muted2)}
+.map-popup .sub .en{direction:ltr; unicode-bidi:isolate; color:var(--muted2)}
+.map-popup .fac{display:flex; flex-wrap:wrap; gap:4px; margin:8px 0}
+.map-popup .fac span{font-size:.7rem; background:var(--bg2); border:1px solid var(--line);
+  border-radius:999px; padding:2px 9px; color:#cfe0ff}
+.map-popup .fac-off{display:flex; flex-direction:column; gap:4px; margin:8px 0 2px; font-size:.72rem; color:var(--warn);
+  background:rgba(242,184,55,.09); border:1px solid rgba(242,184,55,.35); border-radius:10px; padding:6px 9px}
+.map-popup .fac-off span{display:flex; gap:6px; align-items:flex-start; line-height:1.7}
+.map-popup .fac-off .ic{width:15px; height:15px; flex:none; margin-top:3px}
+.map-popup .pop-more{margin:4px 0 2px}
+.map-popup .pop-more summary{cursor:pointer; color:var(--accent); font-size:.74rem; min-height:32px; display:flex; align-items:center}
+.map-popup .row{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+.map-popup .row .chip{min-height:44px; font-size:.8rem}
+.map-popup .pop-close{position:absolute; top:4px; left:4px; min-width:40px; min-height:40px; border-color:transparent; background:none}
+.map-hint{position:absolute; top:66px; left:50%; transform:translateX(-50%); max-width:calc(100% - 24px);
+  background:rgba(16,26,46,.9); border:1px solid var(--line); color:var(--muted);
+  font-size:.74rem; padding:5px 14px; border-radius:999px; pointer-events:none;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; z-index:10; text-align:center}
+.map-hint.go{pointer-events:auto; background:var(--accent); border-color:var(--accent); color:var(--ink); font-weight:700; cursor:pointer}
+.map-attribution{position:absolute; bottom:3px; right:8px; z-index:6; font-size:.6rem; color:#a9b9d6;
+  background:rgba(11,18,32,.72); padding:1px 8px; border-radius:6px; pointer-events:none; direction:ltr}
+
+.layer-panel{position:absolute; bottom:var(--ctl-bottom); right:12px; left:auto; z-index:32; min-width:236px; max-width:min(78vw,300px);
+  background:rgba(13,22,40,.98); border:1px solid #2a3b5c; border-radius:14px; padding:8px;
+  box-shadow:0 8px 28px rgba(0,0,0,.45); display:flex; flex-direction:column; gap:4px}
+.layer-row{display:flex; align-items:center; gap:8px; min-height:44px; padding:6px 10px; border-radius:9px;
+  border:1px solid transparent; background:transparent; color:#c9d6ef; font:inherit; text-align:right; cursor:pointer}
+.layer-row:hover{background:rgba(55,201,240,.08)}
+.layer-row .ly-sw{width:14px; height:14px; border-radius:4px; background:#3a4a6a; flex:none; border:1px solid var(--muted2)}
+.layer-row[aria-pressed="true"] .ly-sw{background:var(--accent); border-color:var(--accent)}
+.ly-label{flex:1; font-size:.82rem}
+.layer-row .ic{width:17px; height:17px; color:var(--muted)}
+
+/* ---------- نوار شبیه‌سازی و سفر زنده ---------- */
+.sim-bar{position:absolute; left:12px; right:12px; bottom:14px; z-index:29;
+  background:rgba(13,22,40,.98); border:1px solid #2a3b5c; border-radius:14px;
+  padding:10px 12px; box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sim-head{display:flex; align-items:center; gap:8px; margin-bottom:7px; flex-wrap:wrap}
+.sim-head .ic{width:18px; height:18px; color:var(--accent)}
+.sim-mode{font-weight:700; font-size:13px; color:var(--txt)}
+.sim-clock{display:inline-flex; align-items:center; gap:5px; font-size:13px; color:var(--accent); font-weight:700}
+.sim-left{font-size:12px; color:#8fa2c7; margin-inline-start:auto}
+.sim-track{height:7px; border-radius:5px; background:#1a2742; overflow:hidden; margin-bottom:8px}
+.sim-fill{height:100%; border-radius:5px; transition:width .12s linear}
+.sim-ctrls{display:flex; gap:6px; flex-wrap:wrap}
+.sim-ctrls .chip{min-height:44px; padding:6px 12px; font-size:12.5px}
+.live-bar{border-color:#1d7fb8}
+.live-bar .live-links{display:flex; gap:6px; flex-wrap:wrap; margin:6px 0}
+.live-links a{font-size:12.5px; min-height:44px}
+.live-marker circle{animation:livePulse 2s ease-in-out infinite}
+@keyframes livePulse{0%,100%{fill-opacity:.25} 50%{fill-opacity:.55}}
+
+/* ---------- کادرها (جست‌وجو، نام‌گذاری) ---------- */
+.modal{position:fixed; inset:0; z-index:90; background:rgba(4,8,16,.66); display:flex;
+  align-items:flex-end; justify-content:center; backdrop-filter:blur(3px)}
+@media(min-width:640px){.modal{align-items:center}}
+.modal-box{background:var(--bg2); border:1px solid var(--line); border-radius:20px 20px 0 0;
+  width:100%; max-width:560px; max-height:86dvh; display:flex; flex-direction:column;
+  padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:640px){.modal-box{border-radius:20px; padding-bottom:0}}
+.search-head{display:flex; gap:8px; padding:13px 14px 8px}
+#search-input{flex:1; min-width:0; background:var(--card); border:1px solid var(--line); color:var(--txt);
+  border-radius:11px; padding:10px 13px; font:inherit; font-size:.95rem; min-height:48px}
+#search-input:focus{outline:none; border-color:var(--accent)}
+.search-actions{padding:0 14px 8px; display:flex; gap:6px}
+#search-results{overflow:auto; padding:0 8px 14px; flex:1}
+.sr-group{color:var(--muted2); font-size:.72rem; padding:10px 8px 4px}
+.sr-item{display:flex; align-items:center; gap:10px; width:100%; padding:8px 10px; border:none; border-radius:11px;
+  cursor:pointer; background:none; color:var(--txt); text-align:start; font:inherit; min-height:58px}
+.sr-item:hover,.sr-item:focus-visible{background:var(--card2)}
+.sr-item .icbox{width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+  flex:none; background:var(--card)}
+.sr-item .icbox .ic{width:20px; height:20px}
+.sr-item.k-metro .icbox{color:#bfe3ff}
+.sr-item.k-bus .icbox{color:#ffd9a3}
+.sr-item.k-poi .icbox{color:#c9f0d8}
+.sr-item .tx{flex:1; min-width:0}
+.sr-item .tx b{display:block; font-size:.9rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sr-item .tx span{display:block; font-size:.72rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sr-item .caret{color:var(--muted2); flex:none; transition:transform .15s}
+.sr-item[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.sr-sub{padding:0 10px 6px; padding-inline-start:48px}
+.sr-sub .sr-item{min-height:50px}
+.sr-sub .tx b{font-size:.85rem}
+.sr-empty{color:var(--muted); text-align:center; padding:30px 12px; font-size:.88rem}
+
+#name-modal .modal-box{padding:16px}
+#name-modal h3{margin:0 0 10px; font-size:1rem}
+#name-input{width:100%; background:var(--card); border:1px solid var(--line); color:var(--txt);
+  border-radius:11px; padding:10px 13px; font:inherit; font-size:.92rem; min-height:48px}
+#name-input:focus{outline:none; border-color:var(--accent)}
+.row.gap{display:flex; gap:8px; justify-content:flex-end; margin-top:12px}
+.row.gap .cta{width:auto; margin-top:0; padding:9px 22px; font-size:.9rem}
+
+.toast{position:fixed; bottom:calc(22px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:99;
+  background:#1c2a48; color:var(--txt); border:1px solid var(--line); border-radius:12px;
+  padding:10px 18px; font-size:.86rem; box-shadow:var(--shadow); max-width:88vw; text-align:center}
+
+/* ---------- تنظیمات ---------- */
+.setting{margin:14px 0 4px}
+.setting-label{display:block; font-size:.85rem; color:var(--muted); margin-bottom:7px}
+.seg{display:flex; gap:6px; flex-wrap:wrap}
+.seg button{flex:1; min-width:84px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  background:var(--bg2); border:1px solid var(--line); color:var(--muted); border-radius:10px;
+  padding:8px 6px; font:inherit; font-size:.82rem; cursor:pointer}
+.seg button.active,.seg button[aria-pressed="true"]{background:var(--accent); color:var(--ink); font-weight:700; border-color:var(--accent)}
+.seg button .ic{width:17px; height:17px}
+.seg-mini{gap:6px}
+.seg-mini button{min-width:0; flex:none; min-height:44px; padding:8px 14px; font-size:.78rem; border-radius:999px}
+.seg-modes button{min-width:100px}
+.seg-modes button[aria-pressed="false"]{opacity:.6}
+.strategy-hint{margin-top:6px; min-height:1.4em}
+.muted{color:var(--muted)} .small{font-size:.78rem}
+code{direction:ltr; unicode-bidi:embed; font-size:.86em; background:var(--bg); padding:1px 5px; border-radius:5px}
+#card-ride-tokens input{flex:1; min-width:0; background:var(--bg); border:1px solid var(--line); border-radius:10px;
+  padding:8px 10px; color:var(--txt); font:inherit; font-size:.82rem; min-height:44px}
+#tok-status{min-height:1.4em; margin:6px 0 0}
+
+/* ---------- پنل استعلام زمان رسیدن اتوبوس ---------- */
+.q-open{width:100%; justify-content:center; margin-top:9px; min-height:46px; font-size:.85rem}
+.query-panel{margin-top:12px; padding:12px 12px 14px; background:var(--bg2); border:1px solid var(--line); border-radius:12px}
+.query-panel h2{margin:0 0 8px; font-size:.95rem}
+.q-input-row{display:flex; gap:8px; margin-bottom:9px}
+.q-input-row input{flex:1; min-width:0; background:var(--card); border:1px solid var(--line);
+  color:var(--txt); border-radius:10px; padding:8px 10px; font:inherit; font-size:.9rem; min-height:44px}
+.q-input-row .chip{min-height:44px}
+#q-result{margin:8px 0; display:flex; flex-direction:column; gap:5px}
+.q-src{display:flex; align-items:center; gap:6px; font-size:.76rem; padding:4px 10px; border-radius:8px; width:fit-content}
+.q-src .ic{width:15px; height:15px}
+.q-src.on{background:rgba(126,224,164,.09); color:#b9ecd0}
+.q-src.off{background:var(--card); color:var(--muted)}
+.q-src.sms{background:rgba(154,220,245,.09); color:#9adcf5}
+.q-dial{text-decoration:none; text-align:center; margin-top:6px; min-height:46px; justify-content:center}
+.q-modes{margin-top:8px}
+.q-hint{margin-top:8px; line-height:1.8}
+
+/* ---------- چارت خطوط ---------- */
+.lines-controls{display:flex; gap:8px; margin:10px 0 8px; flex-wrap:wrap}
+#bus-line-picker{margin:4px 0 6px}
+#bus-line-filter{width:100%; background:var(--bg2); color:var(--txt); border:1px solid var(--line);
+  border-radius:10px; padding:8px 12px; font:inherit; font-size:.9rem; min-height:44px; margin-top:4px}
+.chips-wrap{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px}
+.bl-chip{padding:6px 12px; min-height:40px; font-size:.8rem; border-radius:9px; cursor:pointer;
+  background:var(--bg2); color:var(--txt); border:1px solid var(--line); font:inherit}
+.bl-chip.active{background:var(--accent); color:var(--ink); border-color:transparent; font-weight:700}
+#lines-canvas-wrap{background:var(--bg2); border-radius:14px; margin-top:10px; overflow:hidden; touch-action:pan-x pan-y}
+#lines-svg{width:100%; height:min(62vh, 560px); display:block}
+.lines-legend{display:flex; flex-wrap:wrap; gap:5px 10px; margin-top:8px; font-size:.75rem; color:var(--muted)}
+.lines-legend .lg{display:inline-flex; align-items:center; gap:5px}
+.lines-legend .sw{width:14px; height:4px; border-radius:2px; display:inline-block}
+.lg-station{cursor:pointer}
+
+/* ---------- علاقه‌مندی‌ها ---------- */
+.fav-autoswitch{display:flex; align-items:center; gap:8px; margin:10px 0; font-size:.85rem; color:var(--txt); min-height:44px}
+.fav-autoswitch input{width:20px; height:20px; accent-color:var(--accent)}
+.fav-list{display:flex; flex-direction:column; gap:10px; margin-top:8px}
+.fav-item{background:var(--bg2); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:7px}
+.fav-head{display:flex; align-items:flex-start; gap:8px}
+.fav-head .fx{flex:1; min-width:0}
+.fav-head b{font-size:.95rem; display:flex; align-items:center; gap:6px}
+.fav-head b .ic{width:18px; height:18px; color:var(--accent)}
+.fav-head .sub{font-size:.75rem; color:var(--muted); margin-top:2px}
+.fav-head .fav-del{flex:none; color:var(--danger); border-color:transparent; background:none; min-width:44px}
+.fav-fac{display:flex; flex-wrap:wrap; gap:4px; margin-top:2px}
+.fav-fac span{background:rgba(255,255,255,.05); border-radius:6px; padding:2px 8px; font-size:.7rem; color:var(--muted)}
+.fav-btns{display:flex; gap:6px; flex-wrap:wrap}
+.fav-eta{margin-top:4px}
+.fav-refreshed{font-size:.7rem; color:var(--muted)}
+.fav-empty{padding:26px 14px; text-align:center; color:var(--txt)}
+.bl-group{width:100%; font-size:.72rem; color:var(--muted); margin:6px 2px 2px}
+
+/* ---------- تکمیلی نسخهٔ ۵ ---------- */
+/* مسیر ذخیره‌شده: کل متن، دکمهٔ اجرای مسیر است */
+.saved-item .si-tx{flex:1; min-width:0; background:none; border:none; color:inherit; font:inherit;
+  text-align:start; cursor:pointer; padding:4px 0; min-height:44px}
+.sr-group{display:flex; align-items:center; gap:6px}
+.sr-group .ic{width:14px; height:14px}
+.opt-detail{margin-top:2px}
+.fare-detail{flex-basis:100%; font-size:.78rem}
+.fare-detail summary{cursor:pointer; color:var(--accent); min-height:32px; display:flex; align-items:center}
+.fare-detail ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px}
+.fare-detail li{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap}
+.fare-detail li b{color:var(--txt)}
+.fare-detail p{margin:6px 0 0; color:var(--muted2); font-size:.7rem; line-height:1.7}
+.fav-item .fac-off{display:flex; flex-direction:column; gap:4px; font-size:.72rem; color:var(--warn);
+  background:rgba(242,184,55,.09); border:1px solid rgba(242,184,55,.35); border-radius:10px; padding:6px 9px}
+.fav-item .fac-off span{display:flex; gap:6px; align-items:flex-start; line-height:1.7}
+.fav-item .fac-off .ic{width:15px; height:15px; flex:none; margin-top:3px}
+.fav-more{color:var(--muted2)!important}
+.fav-eta .eta-btn{margin-top:0}
+.live-guide{display:flex; gap:8px; align-items:flex-start; font-size:13px; color:var(--txt);
+  margin-bottom:8px; line-height:1.7; background:rgba(55,201,240,.08); border:1px solid rgba(55,201,240,.3);
+  border-radius:10px; padding:7px 10px}
+.live-guide .ic{width:18px; height:18px; color:var(--accent); flex:none; margin-top:3px}
+.lg-station{cursor:pointer; outline:none}
+.lg-station:hover circle{stroke:#ffffff}
+.lg-station:focus-visible circle{stroke:#ffffff; stroke-width:.006}
+.bl-chip[aria-pressed="true"]{background:var(--accent); color:var(--ink); border-color:transparent; font-weight:700}
+.chip.danger{color:var(--danger); border-color:var(--danger); background:none}
+.sim-marker{animation:simPulse 1.8s ease-in-out infinite}
+@keyframes simPulse{0%,100%{opacity:.55} 50%{opacity:1}}
+.arrive-note .ic,.peak-warn .ic{flex:none; margin-top:.15em}
+.arrive-note{display:flex; gap:8px; align-items:flex-start}
+.chip[aria-pressed="false"]{opacity:.9}
+.opt-alts{margin-top:2px}
+
+@media(min-width:768px){
+  #app{max-width:1080px; margin-inline:auto; width:100%}
+  #view-plan .card.form-card{max-width:640px}
+  #view-plan .results,#view-plan .saved-card{max-width:640px; width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important; transition:none!important; animation:none!important}
+}
+
+/* ===== اخبار و نرخ‌ها ===== */
+#tabs{overflow-x:auto; scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+.news-dot{position:absolute; top:2px; left:2px; background:var(--warn,#e5484d); color:#fff;
+  font-size:.6rem; min-width:16px; height:16px; border-radius:8px; display:flex;
+  align-items:center; justify-content:center; padding:0 3px; font-weight:700; pointer-events:none}
+.tab{position:relative}
+.news-controls{display:flex; gap:8px; align-items:center; margin:10px 0 6px}
+#news-status{min-height:1.2em}
+.news-list{display:flex; flex-direction:column; gap:10px; margin-top:8px}
+.news-banner{background:var(--bg2); border-radius:14px; padding:12px 14px; display:flex;
+  flex-direction:column; gap:6px; border-inline-start:4px solid var(--muted2,#6b7a9c)}
+.news-banner.news-free{border-inline-start-color:#3dd68c}
+.news-banner .nb-head{display:flex; gap:8px; align-items:flex-start; font-weight:700; font-size:.95rem; line-height:1.5}
+.news-banner .nb-head .ic{width:20px; height:20px; flex:none; margin-top:2px}
+.news-banner.news-free .nb-head{color:#3dd68c}
+.news-banner .nb-body,.news-banner .nb-until{font-size:.8rem; line-height:1.7; color:var(--txt2,#9aa5b6)}
+.news-banner .nb-src{font-size:.72rem; color:var(--muted,#6b7a9c)}
+.news-item{background:var(--bg2); border-radius:14px; padding:12px 14px; display:flex;
+  flex-direction:column; gap:6px; border-inline-start:3px solid var(--accent,#f2b837)}
+.news-item.nt-tariff{border-inline-start-color:var(--warn,#e5484d)}
+.news-item.nt-line{border-inline-start-color:#37c9f0}
+.news-item.nt-station{border-inline-start-color:#a78bfa}
+.news-item .ni-head{display:flex; gap:8px; align-items:center; font-size:.72rem; color:var(--muted,#6b7a9c)}
+.news-item .ni-title{font-size:.92rem; font-weight:700; margin:0; line-height:1.6}
+.news-item .ni-body{font-size:.8rem; line-height:1.8; color:var(--txt2,#9aa5b6); margin:0}
+.news-item a{font-size:.78rem; color:var(--accent,#f2b837); text-decoration:none}
+.news-item a:hover,.news-item a:focus{text-decoration:underline}
+.news-foot{margin-top:4px}
+.fare-line .free-note{color:#3dd68c; font-weight:700}

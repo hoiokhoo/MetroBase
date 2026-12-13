@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'ir.metrobase.router'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "ir.metrobase.router"
+        minSdk 23
+        targetSdk 34
+        versionCode 6
+        versionName "1.5"
+    }
+
+    if (System.getenv("KEYSTORE_PATH")) {
+        signingConfigs {
+            release {
+                storeFile file(System.getenv("KEYSTORE_PATH"))
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv("KEYSTORE_PATH")) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // WebViewAssetLoader: serves app assets over https://appassets… origin
+    // so the file:// universal-access switches can stay off (audit fix).
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
